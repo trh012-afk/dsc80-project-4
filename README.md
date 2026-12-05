@@ -99,7 +99,7 @@ I reject the null for step count and fail to reject it for sodium. Step count is
 
 I used the difference in group means (1–5 steps minus 10+ steps) to measure the direction and size of the gap in stars. I pooled ratings from the two groups, permuted them 10,000 times while preserving group sizes, and counted the share of differences at least as large as the observed gap. The test is one-sided because the research question asks whether fewer steps are associated with higher ratings.
 
-**Result.** The observed difference was **+0.0142 stars** with **p = 0.0071**. I reject the null at α = 0.05.
+**Result.** The observed difference was **+0.0142 stars** with **p = 0.0064**. I reject the null at α = 0.05.
 
 Shorter recipes earned slightly higher ratings on average. The gap is small on a five-star scale, and the observational comparison leaves room for other explanations, including preparation time and the type of dish.
 
@@ -119,7 +119,7 @@ I use root mean squared error (RMSE), measured in stars. Compared with mean abso
 
 The baseline is a linear regression with two quantitative features, step count and preparation time. It has zero ordinal and zero nominal features, so categorical encoding was unnecessary. A scikit-learn pipeline standardizes both features before fitting the regression on 80% of rated recipes and evaluating on the held-out 20%.
 
-The saved baseline cell reports **0.6414** training RMSE and **0.6383** test RMSE. The similar values suggest a small train–test gap. A test error of roughly six-tenths of a star makes this a reasonable benchmark with limited precision.
+The saved baseline cell reports **0.6427** training RMSE and **0.6328** test RMSE. The similar values suggest a small train–test gap. A test error of roughly six-tenths of a star makes this a reasonable benchmark with limited precision.
 
 ---
 
@@ -132,18 +132,16 @@ I used histogram-based gradient boosting to capture nonlinear relationships and 
 - **Calories per ingredient.** Captures how reported calories scale with the size of the ingredient list.
 - **Dessert and easy tags.** Binary indicators capture dish category and stated ease. Users may rate a dessert or an easy weeknight recipe against different expectations.
 
-Feature creation and fitting run in one pipeline. GridSearchCV used three-fold cross-validation on the training data to minimize RMSE, then refit the winning model on the full training split. I searched maximum leaf nodes (5 or 15), learning rate (0.04 or 0.10), and L2 regularization (1.0 or 10.0). The winning values were **5 leaf nodes, 0.04 learning rate, and 1.0 L2 regularization**.
+Feature creation and fitting run in one pipeline. GridSearchCV used three-fold cross-validation on the training data to minimize RMSE, then refit the winning model on the full training split. I searched maximum leaf nodes (5 or 15), learning rate (0.04 or 0.10), and L2 regularization (1.0 or 10.0). The winning values were **15 leaf nodes, 0.04 learning rate, and 1.0 L2 regularization**.
 
 
 | Model in the final-cell comparison | Held-out RMSE (stars) |
 |------------------------------------|-----------------------|
-| Linear regression                  | 0.6396                |
-| Histogram gradient boosting        | 0.6374                |
+| Linear regression                  | 0.6328                |
+| Histogram gradient boosting        | 0.6309                |
 
 
-The final model reduced held-out RMSE by about **0.0022 stars** (0.34%) in the paired output. The improvement is modest.
-
-The notebook’s standalone baseline cell and final-model cell show different baseline test scores. The comparison above uses the two scores printed together by the final-model cell. The split has no fixed random seed, so rerunning the notebook can change its scores.
+The final model reduced held-out RMSE by about **0.0019 stars** (0.30%) in the paired output. The improvement is modest.
 
 ---
 
@@ -160,13 +158,12 @@ I computed RMSE(long) − RMSE(quick), then shuffled the time-group labels of th
 
 | Group           | Held-out recipes | RMSE (stars) |
 |-----------------|------------------|--------------|
-| Quick (≤30 min) | 7,232            | 0.6508       |
-| Long (\>60 min) | 4,046            | 0.6562       |
+| Quick (≤30 min) | 7,201            | 0.6186       |
+| Long (\>60 min) | 4,069            | 0.6695       |
 
 
 <iframe title="Fairness test under shuffled time labels" src="assets/fairness-permutation.html" width="800" height="360" frameBorder="0" loading="lazy" style="display:block;width:100%;max-width:800px"></iframe>
 
-*The dashed line marks the observed gap. The difference of 0.0053 stars is calculated from unrounded RMSE values.*
+*The dashed line marks the observed gap. The difference of 0.0510 stars is calculated from unrounded RMSE values.*
 
-**Result.** With **p = 0.4021**, I fail to reject the null. This test provides insufficient evidence that the model performs worse on long recipes. Equal accuracy across groups remains unestablished.
-
+**Result.** With **p = 0.0061**, I reject the null at α = 0.05. The test provides evidence that the model has higher RMSE for recipes taking more than 60 minutes than for recipes taking 30 minutes or less.
