@@ -1,1 +1,27 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Average Rating by Number of Recipe Steps</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body style="margin:0">
+  <div id="chart"></div>
+  <script>
+    Plotly.newPlot("chart", [{
+      type: "bar",
+      x: ["1–5 steps", "6–9 steps", "10+ steps"],
+      y: [4.637855721452457, 4.6189093961853835, 4.6236529916147555],
+      marker: {color: ["#007960", "#76a998", "#76a998"]},
+      hovertemplate: "%{x}<br>%{y:.4f} stars<extra></extra>"
+    }], {
+      title: {text: "Average Rating by Number of Recipe Steps", font: {size: 16}},
+      xaxis: {title: "Number of steps"},
+      yaxis: {title: "Mean rating (stars)", range: [0, 5], automargin: true},
+      margin: {l: 62, r: 20, t: 55, b: 55},
+      height: 340
+    }, {responsive: true, displaylogo: false});
+  </script>
+</body>
+</html>
