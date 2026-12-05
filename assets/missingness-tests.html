@@ -1,1 +1,35 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missing-Rating Permutation Tests</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body style="margin:0">
+  <div id="chart"></div>
+  <script>
+    Plotly.newPlot("chart", [{
+      type: "scatter",
+      mode: "markers",
+      x: [0, 0.88],
+      y: ["Step count", "Sodium PDV"],
+      text: ["p &lt; 0.005 (displayed as 0.00)", "p ≈ 0.88"],
+      marker: {size: 14, color: ["#007960", "#76a998"]},
+      hovertemplate: "%{y}<br>%{text}<extra></extra>"
+    }], {
+      title: {text: "Missing-Rating Permutation Tests", font: {size: 16}},
+      xaxis: {title: "Permutation p-value", range: [-0.04, 1]},
+      yaxis: {automargin: true},
+      shapes: [{
+        type: "line",
+        x0: 0.05, x1: 0.05,
+        y0: 0, y1: 1, yref: "paper",
+        line: {color: "#ac4f12", width: 2, dash: "dash"}
+      }],
+      margin: {l: 100, r: 20, t: 55, b: 55},
+      height: 340
+    }, {responsive: true, displaylogo: false});
+  </script>
+</body>
+</html>
