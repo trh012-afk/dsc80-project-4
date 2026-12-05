@@ -1,1 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fairness Test Under Shuffled Time Labels</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body style="margin:0">
+  <div id="chart"></div>
+  <script>
+    const counts = [
+      2, 0, 1, 0, 1, 1, 6, 4, 11, 12,
+      23, 28, 60, 87, 109, 129, 175, 199, 285, 325,
+      380, 458, 476, 559, 604, 613, 606, 614, 600, 574,
+      503, 471, 420, 363, 312, 234, 203, 138, 109, 91,
+      63, 54, 35, 18, 23, 4, 6, 4, 5, 2
+    ];
+    const firstBinCenter = -0.08492372277191942;
+    const binWidth = 0.003240841475209577;
+    const observed = 0.005349104167732044;
 
+    Plotly.newPlot("chart", [{
+      type: "bar",
+      x: counts.map((_, i) => firstBinCenter + i * binWidth),
+      y: counts,
+      width: binWidth * 0.96,
+      marker: {color: "#007960"},
+      hovertemplate: "Bin center: %{x:.4f} stars<br>%{y:,} permutations<extra></extra>"
+    }], {
+      title: {text: "Fairness Test Under Shuffled Time Labels", font: {size: 16}},
+      xaxis: {title: "RMSE difference (long − quick), in stars"},
+      yaxis: {title: "Permutations", automargin: true},
+      shapes: [{
+        type: "line",
+        x0: observed, x1: observed,
+        y0: 0, y1: 1, yref: "paper",
+        line: {color: "#ac4f12", width: 2, dash: "dash"}
+      }],
+      margin: {l: 62, r: 20, t: 55, b: 60},
+      height: 340
+    }, {responsive: true, displaylogo: false});
+  </script>
+</body>
+</html>
