@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Missing-rating permutation tests</title><style>body{margin:0}#chart{width:100%}</style></head>
+<body><div id="chart" aria-label="Missing-rating permutation tests"></div><script src="js/plotly.min.js"></script>
+<script>const base={autosize:true,height:310,margin:{l:62,r:22,t:44,b:60},paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'system-ui, sans-serif',color:'#182e28',size:13},showlegend:false}; const chart={"data": [{"type": "scatter", "mode": "markers", "x": [0, 0.88], "y": ["Step count", "Sodium PDV"], "marker": {"size": 14, "color": ["#007960", "#76a998"]}, "text": ["&lt;0.005 (rounded to 0.00)", "≈0.88"], "hovertemplate": "%{y}: %{text}<extra></extra>"}], "layout": {"title": {"text": "Missing-rating permutation tests", "font": {"size": 16}}, "xaxis": {"title": "Permutation p-value", "range": [-0.035, 1]}, "yaxis": {"automargin": true}, "shapes": [{"type": "line", "x0": 0.05, "x1": 0.05, "y0": 0, "y1": 1, "yref": "paper", "line": {"dash": "dash", "width": 2, "color": "#ac4f12"}}]}};
+Plotly.newPlot('chart',chart.data,{...base,...chart.layout},{responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d']});</script>
+</body></html>
