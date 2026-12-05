@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Average rating by number of recipe steps</title><style>body{margin:0}#chart{width:100%}</style></head>
+<body><div id="chart" aria-label="Average rating by number of recipe steps"></div><script src="js/plotly.min.js"></script>
+<script>const base={autosize:true,height:310,margin:{l:62,r:22,t:44,b:60},paper_bgcolor:'#fff',plot_bgcolor:'#fff',font:{family:'system-ui, sans-serif',color:'#182e28',size:13},showlegend:false}; const chart={"data": [{"type": "bar", "x": ["1–5 steps", "6–9 steps", "10+ steps"], "y": [4.637855721452457, 4.6189093961853835, 4.6236529916147555], "marker": {"color": ["#007960", "#76a998", "#76a998"]}, "hovertemplate": "%{x}<br>%{y:.4f} stars<extra></extra>"}], "layout": {"title": {"text": "Average rating by number of recipe steps", "font": {"size": 16}}, "xaxis": {"title": "Number of steps"}, "yaxis": {"title": {"title": "Mean rating (stars)", "range": [0, 5]}}}};
+Plotly.newPlot('chart',chart.data,{...base,...chart.layout},{responsive:true,displaylogo:false,modeBarButtonsToRemove:['lasso2d','select2d']});</script>
+</body></html>
